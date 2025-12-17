@@ -1,0 +1,41 @@
+{
+  "compilerOptions": {
+    /* Language and Environment */
+    "target": "ES2020", // Specifies the target JavaScript version for emitted JavaScript
+    "lib": [
+      "ES2020"
+    ], // Includes specific standard built-in library files in the compilation
+    /* Modules */
+    "module": "commonjs", // Specifies the module system for the program (Node.js standard)
+    "moduleResolution": "node", // Determines how modules are resolved (Node.js strategy)
+    "resolveJsonModule": true, // Allows importing JSON files
+    /* Emit */
+    "outDir": "./dist", // Redirects output structure to the 'dist' directory
+    "rootDir": "./src", // Specifies the root directory of input files
+    /* Type Checking */
+    "strict": true, // Enables all strict type-checking options
+    "esModuleInterop": true, // Allows default imports from modules with no default export
+    "skipLibCheck": true, // Skips type checking of all declaration files (*.d.ts)
+    "forceConsistentCasingInFileNames": true, // Ensures that casing is consistent in file names
+    /* Path Mapping */
+    "baseUrl": ".", // Base directory to resolve non-absolute module names
+    "paths": {
+      "@/*": [
+        "src/*"
+      ] // Allows imports like `import something from '@/controllers/auth.controller'`
+    },
+    /* Other */
+    "typeRoots": [
+      "./node_modules/@types",
+      "./node_modules/.prisma" // Ensures TS picks up Prisma client types correctly
+    ]
+  },
+  "include": [
+    "src/**/*", // Includes all files in the src directory
+    "node_modules/.prisma/client/index.d.ts" // Specifically includes the generated client definitions
+  ],
+  "exclude": [
+    "node_modules",
+    "dist"
+  ] // Excludes specified directories from the compilation process
+}
