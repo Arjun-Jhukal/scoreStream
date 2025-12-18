@@ -2,7 +2,7 @@ import { Request, Response } from "express";
 
 export const addNewGame = async (req: Request, res: Response) => {
     try {
-
+        const { meta, title, slug, description, status } = req.body;
     }
     catch (err) {
         console.log(err);
@@ -20,7 +20,7 @@ export const getGameByIdentifier = async (req: Request, res: Response) => {
     }
 }
 
-export const updateGame = async (req: Request, res: Response) => {
+export const updateGameByIdentifier = async (req: Request, res: Response) => {
     try {
 
     }

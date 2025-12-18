@@ -1,5 +1,6 @@
 import { Router } from "express";
 import * as authController from "../controllers/auth.controller";
+import { authMiddleware } from "../middleware/auth.middleware";
 import { loginValidator, registerValidator } from "../validators/auth.validator";
 
 const router = Router();
@@ -37,6 +38,12 @@ router.post("/refresh-token", (req, res) => {
         #swagger.summary = 'Refresh Token'
     */
     authController.refreshAccessToken(req, res);
+});
+router.post("/logout",  (req, res) => {
+    /* #swagger.tags = ['Auth']
+        #swagger.summary = 'Logout user'
+    */
+    authController.logout(req, res);
 });
 
 export default router;

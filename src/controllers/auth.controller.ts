@@ -1,4 +1,5 @@
 // Your registration controller
+import { AuthRequest } from "@/middleware/auth.middleware";
 import bcrypt from "bcryptjs";
 import { Request, Response } from "express";
 import { prisma } from "../config/config";
@@ -301,3 +302,26 @@ export const refreshAccessToken = async (req: Request, res: Response) => {
         });
     }
 }
+
+export const logout = async (req: AuthRequest, res: Response) => {
+    try {
+        const userId = req.user?.id;
+
+        if (!userId) {
+            return res.status(400).json({ error: "Invalid user or system token cannot logout" });
+        }
+
+        await prisma.user.update({
+            where: { id: userId },
+            data: {
+                accessToken: null,
+                refreshToken: null,
+            },
+        });
+
+        return res.status(200).json({ message: "Logout successful" });
+    } catch (err) {
+        console.error(err);
+        return res.status(500).json({ error: "Internal server error" });
+    }
+};

@@ -13,6 +13,11 @@ datasource db {
   provider = "postgresql"
 }
 
+enum GameStatus {
+  DRAFT
+  PUBLISHED
+}
+
 model Role {
   id    String @id @default(uuid())
   name  String @unique
@@ -36,13 +41,17 @@ model User {
 
   otps       Otp[]
   isVerified Boolean @default(false)
+  isSuspended Boolean @default(false)
 
     // 🔒 SYSTEM USER FLAG
   isSystem   Boolean  @default(false)
-
+  // 👤 User who created this user
   createdById  String?
   createdBy    User?   @relation("UserCreatedBy", fields: [createdById], references: [id])
   createdUsers User[]  @relation("UserCreatedBy")
+
+ // ✅ Games created by this user
+  createdGames Game[]
 
   createdAt DateTime @default(now())
   updatedAt DateTime @updatedAt
@@ -59,4 +68,33 @@ model Otp {
   user User? @relation(fields: [email], references: [email], onDelete: Cascade)
 
   @@index([email])
+}
+
+
+model Game{
+id String @id @default(uuid())
+name String @unique
+description String
+slug String @unique
+status      GameStatus @default(DRAFT)
+metadata Metadata?
+
+createdAt DateTime @default(now())
+updatedAt DateTime @updatedAt
+
+createdById String
+createdBy   User   @relation(fields: [createdById], references: [id], onDelete: Cascade)
+}
+
+model Metadata{
+  id String @id @default(uuid())
+  title String
+  description String
+  twitterCard String
+
+  gameId String @unique
+  game   Game   @relation(fields: [gameId], references: [id], onDelete: Cascade)
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
 }
